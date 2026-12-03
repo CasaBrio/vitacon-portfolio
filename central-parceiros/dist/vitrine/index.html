@@ -415,8 +415,14 @@ html{scroll-behavior:smooth}
 @media (max-width:620px){.bn-links{grid-template-columns:1fr}}
 
 /* Tabelas do mês e lojas */
-.lojas-box{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 22px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,#fff),#fff 70%);margin-bottom:14px}
-.lojas-box h3{margin:4px 0 4px;font-size:20px}.lojas-box p{margin:0;color:var(--muted)}
+.lojas-box{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:26px 28px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,#fff),#fff 70%);margin-bottom:14px}
+.lojas-box h2{margin:4px 0 6px}.lojas-box p{margin:0;color:var(--muted);max-width:62ch}
+.lojas-box .eyebrow{color:var(--accent)}
+.lojas-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lojas-facts span{font-size:13px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.lojas-facts b{color:var(--accent)}
+.lojas-btns{display:flex;flex-direction:column;gap:8px}
+.lojas-btns .btn{font-size:15px;padding:15px 22px;justify-content:center}
 .tab-tools{display:flex;gap:10px;align-items:center;margin:0 0 12px}
 .tab-tools input{flex:1;max-width:360px;font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg)}
 .tab-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
@@ -488,6 +494,8 @@ html{scroll-behavior:smooth}
     <a class="brand" href="/vitrine/" style="text-decoration:none">VITACON <span>PARCEIROS</span></a>
     <nav class="menu" id="menu" aria-label="Seções da página">
       <a href="#vitrine">Vitrine</a>
+      <a href="#lojas-sec">Lojas</a>
+      <a href="#tabelas-sec">Tabelas</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#como-funciona">Seja parceiro</a>
       <a href="#lanc-sec">Lançamentos</a>
@@ -506,6 +514,8 @@ html{scroll-behavior:smooth}
     <div class="drawer" id="drawer" hidden>
       <nav aria-label="Menu">
         <a href="#vitrine">Vitrine de empreendimentos</a>
+        <a href="#lojas-sec">Catálogo de lojas</a>
+        <a href="#tabelas-sec">Tabelas do mês para baixar</a>
         <a href="#portfolio">Portfólio completo</a>
         <a href="#como-funciona">Seja parceiro: como começar</a>
         <a href="#comissoes">Taxas de comissão</a>
@@ -532,6 +542,7 @@ html{scroll-behavior:smooth}
       <p class="lede" id="lede">Cada andar da torre é um empreendimento com unidades no tabelão do mês. Toque em um andar para ver.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#vitrine">Ver as oportunidades ↓</a>
+        <a class="btn btn-ghost" id="lojas-cta" href="#lojas-sec" hidden>Catálogo de lojas ↓</a>
         <a class="btn btn-ghost pdf-cta" data-pdf href="#" download hidden>↓ <span id="pdf-label">Catálogo em PDF</span></a>
         <a class="btn btn-ghost" id="bn-cta" href="#" target="_blank" rel="noopener" hidden></a>
         <a class="btn btn-ghost" href="/mapa/" target="_blank" rel="noopener">Mapa dos empreendimentos ↗</a>
@@ -547,6 +558,10 @@ html{scroll-behavior:smooth}
         <span id="lg-lanc"><i class="dot" style="background:var(--lanc)"></i>Lançamento</span>
       </div>
     </div>
+  </section>
+
+  <section aria-labelledby="h-lojas" id="lojas-sec" hidden style="padding-block:0 12px">
+    <div class="lojas-box" id="lojas-box"></div>
   </section>
 
   <section aria-labelledby="h-signup" style="padding-block:0 12px">
@@ -653,7 +668,6 @@ html{scroll-behavior:smooth}
       <div><div class="eyebrow" id="tab-month">Tabelas do mês</div><h2 id="h-tab">Tabelas para baixar</h2>
       <p id="tab-sub">Tabelas de preços dos empreendimentos, direto do CVCRM.</p></div>
     </div>
-    <div class="lojas-box" id="lojas-box" hidden></div>
     <div class="tab-tools"><input id="tab-q" type="search" placeholder="Buscar empreendimento" aria-label="Buscar empreendimento nas tabelas" autocomplete="off"></div>
     <div class="tab-list" id="tab-list"></div>
   </section>

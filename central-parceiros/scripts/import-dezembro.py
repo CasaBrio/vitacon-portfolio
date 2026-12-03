@@ -135,7 +135,8 @@ new = {'mes': MES, 'geradoEm': '2026-12-03', 'pdf': '',
        'notaValores': 'Valores “a partir de” das tabelas normais de dezembro/2026 (sem desconto), exportadas do CVCRM em 03/12/2026: menor valor total entre as unidades disponíveis da tabela geral de cada empreendimento. Lojas ficam fora do “a partir de”.',
        'tabelasMes': downloads,
        'lojas': {'titulo': 'Lojas para apresentar · dezembro 2026', 'arquivo': '/materiais/catalogo-lojas-dezembro-2026.pdf',
-                 'resumo': '32 lojas com área, valor do m² e valor total de dezembro/2026, para comparar e enviar ao cliente.'},
+                 'resumo': 'Fichas com área, valor total, ato e financiamento, condições de pagamento e plantas. Para comparar, escolher e enviar ao cliente. Para locação, considere 1% do preço de venda.',
+                 'destaques': ['32 lojas no comparativo', '22 empreendimentos', 'R$ 1,18 mi a R$ 19,8 mi', '8 lojas com planta']},
        'itens': itens}
 OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1))
 print(len(itens), 'empreendimentos na vitrine ·', sum(len(d['tabelas']) for d in downloads), 'tabelas para download')

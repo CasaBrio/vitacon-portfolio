@@ -206,8 +206,11 @@
     $('tab-month').textContent = `Tabelas de ${mes}`;
     const n = T.reduce((s, g) => s + g.tabelas.length, 0);
     $('tab-sub').textContent = `${n} tabelas de ${mes} de ${T.length} empreendimentos, como saem do CVCRM: fluxo geral, fluxo padrão e as tabelas especiais, de decorado, à vista, adimplência e HIS/HMP. Confirme disponibilidade e condições antes da proposta.`;
-    $('lojas-box').innerHTML = lj ? `<div><div class="eyebrow">Lojas</div><h3>${esc(lj.titulo)}</h3><p>${esc(lj.resumo || '')}</p></div><a class="btn btn-primary" href="${esc(lj.arquivo)}" download>↓ Baixar catálogo de lojas (PDF)</a>` : '';
-    $('lojas-box').hidden = !lj;
+    $('lojas-box').innerHTML = lj ? `<div><div class="eyebrow">Lojas · ${esc(mes)}</div><h2 id="h-lojas">${esc(lj.titulo)}</h2><p>${esc(lj.resumo || '')}</p>
+      ${(lj.destaques || []).length ? `<div class="lojas-facts">${lj.destaques.map(d => `<span>${d.replace(/^(\d+)/, '<b>$1</b>')}</span>`).join('')}</div>` : ''}</div>
+      <div class="lojas-btns"><a class="btn btn-primary" href="${esc(lj.arquivo)}" download>↓ Baixar catálogo de lojas (PDF)</a><a class="btn btn-ghost" href="${esc(lj.arquivo)}" target="_blank" rel="noopener">Abrir para ver ↗</a>${T.length ? '<a class="btn btn-ghost" href="#tabelas-sec">Tabelas de ' + esc(mes.split('/')[0]) + ' ↓</a>' : ''}</div>` : '';
+    $('lojas-sec').hidden = !lj;
+    $('lojas-cta').hidden = !lj;
     $('tab-list').innerHTML = T.map(g => `<details class="tab-g" id="tab-${esc(g.slug)}"><summary><b>${esc(g.empreendimento)}</b><span>${g.tabelas.length} ${g.tabelas.length > 1 ? 'tabelas' : 'tabela'}</span></summary>
       <ul>${g.tabelas.map(t => `<li><a href="${esc(t.arquivo)}" target="_blank" rel="noopener">${esc(t.titulo)} ↗</a><small>${t.unidades} ${t.unidades === 1 ? 'unidade disponível' : 'unidades disponíveis'}</small></li>`).join('')}</ul></details>`).join('');
     const q = $('tab-q');
