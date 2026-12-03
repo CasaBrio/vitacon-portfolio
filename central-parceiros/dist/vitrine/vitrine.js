@@ -119,13 +119,13 @@
     if (campanha) $('vit-sub').textContent = `Maiores descontos primeiro. Nos ${C.length} empreendimentos com selo, o “a partir de” já tem o desconto ${naCampanha()}; os demais mostram o valor cheio da tabela de ${mes.toLowerCase().split('/')[0]}. Filtre pelo perfil do seu cliente e peça as unidades no WhatsApp.`;
     defaultPara = campanha ? `${/^tabel/i.test(campanha) ? '' : 'TABELÃO '}${campanha.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : mes ? `CATÁLOGO ${mes.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : 'SELEÇÃO PARA PARCEIROS';
     const fontes = (data.fontes || []).join(' e ');
-    $('note').textContent = `${data.aviso || 'Estoque, valores e condições sujeitos a confirmação.'} ${fontes ? `Valores dos tabelões: ${fontes}; preços “a partir de” já com o desconto da campanha e metragens das unidades do tabelão. ${data.notaValores ? 'Empreendimentos sem selo: ' + data.notaValores : ''}` : (data.notaValores || `Valores das tabelas de ${mes.toLowerCase()}.`)} Material de uso exclusivo de corretores e imobiliárias parceiras.`;
+    $('note').textContent = `${data.aviso || 'Estoque, valores e condições sujeitos a confirmação.'} ${fontes ? `Valores dos tabelões: ${fontes}; preços “a partir de” já com o desconto da campanha e metragens das unidades do tabelão. ${D.some(e => e.his) ? 'Unidades HIS/HMP exigem enquadramento do comprador; “+X% de comissão” é o texto da coluna Comissão do tabelão. ' : ''}${data.notaValores ? 'Empreendimentos sem selo: ' + data.notaValores : ''}` : (data.notaValores || `Valores das tabelas de ${mes.toLowerCase()}.`)} Material de uso exclusivo de corretores e imobiliárias parceiras.`;
     const stats = campanha ? [
       [units || n, units ? 'unidades com desconto' : 'empreendimentos'],
       ['até ' + pct(maxDisc), 'de desconto'],
-      [C.length, 'empreendimentos com desconto'],
       ...(maxBonus ? [['+' + pct(maxBonus), 'de comissão em HIS/HMP']] : []),
-      [count('pronto'), 'prontos para morar']
+      [C.length, 'empreendimentos com desconto'],
+      ...(maxBonus ? [] : [[count('pronto'), 'prontos para morar']])
     ] : [
       [n, 'empreendimentos'],
       [count('pronto'), 'prontos para morar'],
@@ -174,7 +174,8 @@
     const top = campanha ? [...D].filter(e => e.desconto).sort((a, b) => b.desconto - a.desconto || a.preco - b.preco) : [];
     const items = campanha ? [
       ...top.slice(0, 3).map((e, i) => [i ? 'Desconto em destaque' : 'Maior desconto', e, e => `até ${pct(e.desconto)} off · ${e.bairro} · a partir de ${brl(e.preco)}`]),
-      ['Menor ticket', by(e => e.preco), e => `${e.desconto ? pct(e.desconto) + ' off · ' : ''}${e.bairro} · a partir de ${brl(e.preco)}`]
+      D.some(e => e.his) ? ['Bônus HIS/HMP', by(e => e.his ? -e.his.bonusComissao * 1e8 + e.preco : 1e15), e => `+${pct(e.his.bonusComissao)} de comissão · ${e.bairro} · a partir de ${brl(e.preco)}`]
+        : ['Menor ticket', by(e => e.preco), e => `${e.desconto ? pct(e.desconto) + ' off · ' : ''}${e.bairro} · a partir de ${brl(e.preco)}`]
     ] : [
       ['Menor ticket', by(e => e.preco), e => `${S[e.st]} · ${e.bairro} · a partir de ${brl(e.preco)}`],
       ['Maior desconto', by(e => e.desconto, true), e => e.desconto ? `até ${pct(e.desconto)} off · ${e.bairro} · a partir de ${brl(e.preco)}` : ''],
@@ -397,7 +398,7 @@
         </div>
         <div class="meta">${[esc(e.tipologias), e.desconto ? `<b>até ${pct(e.desconto)} de desconto</b>` : '', e.unidades ? `${e.unidades} ${e.unidades > 1 ? 'unidades disponíveis' : 'unidade disponível'}` : ''].filter(Boolean).join(' · ')}</div>
         <div class="meta cat">${esc(e.categorias)}</div>
-        ${e.his ? `<div class="his"><b>HIS/HMP · Nível ${e.his.nivel} · +${pct(e.his.bonusComissao)} de comissão</b><small>${e.his.unidades} ${e.his.unidades > 1 ? 'unidades' : 'unidade'} · fluxo ${esc(e.his.fluxo)} · exige enquadramento</small></div>` : ''}
+        ${e.his ? `<div class="his"><b>HIS/HMP · Nível ${e.his.nivel} · +${pct(e.his.bonusComissao)} de comissão</b><small>${e.his.unidades} ${e.his.unidades > 1 ? 'unidades' : 'unidade'}${e.his.aPartirDe ? ' a partir de ' + brl(e.his.aPartirDe) : ''} · fluxo ${esc(e.his.fluxo)} · exige enquadramento</small></div>` : ''}
         ${e.avista ? `<div class="promo">À vista a partir de <b>${brl(e.avista)}</b></div>` : ''}
         ${e.promo ? `<div class="promo">Preço promocional${campanha ? ' ' + esc(naCampanha()) : ''}${e.decorado ? ' · unidades decoradas e com renda' : ''}</div>` : ''}
         ${(c => `<div class="card-comm" title="Estimativa sobre o valor a partir de, sem bonificações de campanha">

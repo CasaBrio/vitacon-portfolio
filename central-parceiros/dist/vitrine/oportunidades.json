@@ -20,6 +20,11 @@
      "titulo": "Tabelão VN Millennium",
      "arquivo": "/materiais/tabelao-vn-millennium-dezembro-2026.pdf",
      "unidades": 10
+    },
+    {
+     "titulo": "Tabelão HIS/HMP (enquadrados)",
+     "arquivo": "/materiais/tabelao-his-hmp-dezembro-2026.pdf",
+     "unidades": 78
     }
    ]
   },
@@ -836,23 +841,30 @@
    "bairro": "Moema",
    "endereco": "Alameda dos Maracatins, 1424",
    "status": "pronto",
-   "categorias": "NR / Residencial",
+   "categorias": "NR / Residencial / HIS",
    "tipologias": "studio",
-   "metragemMin": 24.78,
+   "metragemMin": 24.0,
    "metragemMax": 26.32,
-   "aPartirDe": 414944,
+   "aPartirDe": 352946,
    "descontoMax": 0.09,
-   "unidades": 8,
+   "unidades": 19,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Alameda%20dos%20Maracatins%2C%201424%20%E2%80%93%20Moema%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/17tHdKfH4lqAd4ms9myFtr4GDZbmcd-oB?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/on-maracatins-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
    "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-maracatins.jpg",
-   "descontoMin": 0.09,
+   "descontoMin": 0.08,
    "precoPromocional": false,
    "decorado": false,
-   "tabelao": true
+   "tabelao": true,
+   "hisHmp": {
+    "unidades": 11,
+    "nivel": 2,
+    "bonusComissao": 0.15,
+    "fluxo": "30/70 - 5% de ato",
+    "aPartirDe": 352946
+   }
   },
   {
    "nome": "ON Paulista",
@@ -950,13 +962,13 @@
    "bairro": "Bela Vista",
    "endereco": "Av. Brigadeiro Luís Antônio, 871",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "Residencial / HMP",
    "tipologias": "studio, 1 dorm., 2 dorms.",
-   "metragemMin": 42.37,
+   "metragemMin": 27.44,
    "metragemMax": 52.03,
-   "aPartirDe": 671603,
-   "descontoMax": 0.05,
-   "unidades": 12,
+   "aPartirDe": 489282,
+   "descontoMax": 0.09,
+   "unidades": 20,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Brigadeiro%20Lu%C3%ADs%20Ant%C3%B4nio%2C%20871%20%E2%80%93%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1KJe9GRFrv4ZMvyGzkQ1I9ArHPCNHXnuZ?usp=share_link",
@@ -966,7 +978,14 @@
    "descontoMin": 0.05,
    "precoPromocional": false,
    "decorado": false,
-   "tabelao": true
+   "tabelao": true,
+   "hisHmp": {
+    "unidades": 8,
+    "nivel": 2,
+    "bonusComissao": 0.15,
+    "fluxo": "30/70 - 5% de ato",
+    "aPartirDe": 489282
+   }
   },
   {
    "nome": "Vitacon Cardoso de Almeida",
@@ -995,13 +1014,13 @@
    "bairro": "Vila Mariana",
    "endereco": "Rua Domingos de Morais, 3093",
    "status": "obras",
-   "categorias": "R2V",
+   "categorias": "HIS / HMP / R2V",
    "tipologias": "studio",
    "metragemMin": 18.06,
    "metragemMax": 32.98,
-   "aPartirDe": 396699,
-   "descontoMax": 0.07,
-   "unidades": 36,
+   "aPartirDe": 349109,
+   "descontoMax": 0.09,
+   "unidades": 47,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Domingos%20de%20Morais%2C%203093%20%E2%80%93%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1IdSX1O4gH9QClP8u1oCDloc8isxRb5H0?usp=share_link",
@@ -1011,7 +1030,14 @@
    "descontoMin": 0.05,
    "precoPromocional": false,
    "decorado": false,
-   "tabelao": true
+   "tabelao": true,
+   "hisHmp": {
+    "unidades": 11,
+    "nivel": 2,
+    "bonusComissao": 0.15,
+    "fluxo": "30/70 - 5% de ato",
+    "aPartirDe": 349109
+   }
   },
   {
    "nome": "Vitacon Jardins",
@@ -1130,23 +1156,30 @@
    "bairro": "Perdizes",
    "endereco": "Rua Padre Chico, 175",
    "status": "obras",
-   "categorias": "R2V",
+   "categorias": "HIS / R2V",
    "tipologias": "studio",
-   "metragemMin": 50.37,
+   "metragemMin": 24.31,
    "metragemMax": 59.54,
-   "aPartirDe": 718293,
+   "aPartirDe": 345273,
    "descontoMax": 0.12,
-   "unidades": 4,
+   "unidades": 15,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Padre%20Chico%2C%20175%20%E2%80%93%20Perdizes%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/13O1AqRUK9GCjkCUt9ZgALy8-_oJFmesz?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-perdizes-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
    "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-perdizes.jpg",
-   "descontoMin": 0.12,
+   "descontoMin": 0.1,
    "precoPromocional": false,
    "decorado": false,
-   "tabelao": true
+   "tabelao": true,
+   "hisHmp": {
+    "unidades": 11,
+    "nivel": 1,
+    "bonusComissao": 0.2,
+    "fluxo": "30/70 - 5% de ato",
+    "aPartirDe": 345273
+   }
   },
   {
    "nome": "Vitacon Pinheiros",
@@ -1154,20 +1187,30 @@
    "bairro": "Pinheiros",
    "endereco": "Rua Heitor Penteado, 177",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "HIS / HMP",
    "tipologias": "studio",
-   "metragemMin": 19.32,
-   "metragemMax": 82.13,
-   "aPartirDe": 516875,
-   "descontoMax": 0,
-   "unidades": 44,
+   "metragemMin": 26.1,
+   "metragemMax": 27.65,
+   "aPartirDe": 352946,
+   "descontoMax": 0.08,
+   "unidades": 11,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Heitor%20Penteado%2C%20177%20%E2%80%93%20Pinheiros%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1shzGDh66TVCmrizwS7FFwiXSkX8BT7Tl?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-pinheiros-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
    "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-pinheiros.jpg",
-   "tabelao": false
+   "tabelao": true,
+   "descontoMin": 0.07,
+   "precoPromocional": false,
+   "decorado": false,
+   "hisHmp": {
+    "unidades": 11,
+    "nivel": 3,
+    "bonusComissao": 0.1,
+    "fluxo": "30/70 - 10% de ato",
+    "aPartirDe": 352946
+   }
   },
   {
    "nome": "Vitacon Venâncio Aires",
@@ -1175,20 +1218,30 @@
    "bairro": "Perdizes",
    "endereco": "Rua Venâncio Aires, 38",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "HIS / HMP",
    "tipologias": "studio",
-   "metragemMin": 32.69,
-   "metragemMax": 32.69,
-   "aPartirDe": 649368,
-   "descontoMax": 0,
-   "unidades": 2,
-   "ultimasUnidades": true,
+   "metragemMin": 24.03,
+   "metragemMax": 25.19,
+   "aPartirDe": 349109,
+   "descontoMax": 0.09,
+   "unidades": 11,
+   "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Ven%C3%A2ncio%20Aires%2C%2038%20%E2%80%93%20Perdizes%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1fgXAbzxRhpEuAfIpnxbVe6QwgiTETJJZ?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-venancio-aires-38-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
    "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-venancio-aires-38.jpg",
-   "tabelao": false
+   "tabelao": true,
+   "descontoMin": 0.05,
+   "precoPromocional": false,
+   "decorado": false,
+   "hisHmp": {
+    "unidades": 11,
+    "nivel": 1,
+    "bonusComissao": 0.2,
+    "fluxo": "30/70 - 5% de ato",
+    "aPartirDe": 349109
+   }
   },
   {
    "nome": "Vitacon Vila Olímpia",
@@ -1196,20 +1249,30 @@
    "bairro": "Vila Olímpia",
    "endereco": "Rua Alvorada, 203",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "HIS",
    "tipologias": "studio, 1 dorm., 2 dorms.",
-   "metragemMin": 25.88,
-   "metragemMax": 55.64,
-   "aPartirDe": 500097,
-   "descontoMax": 0,
-   "unidades": 16,
+   "metragemMin": 25.31,
+   "metragemMax": 25.83,
+   "aPartirDe": 356782,
+   "descontoMax": 0.07,
+   "unidades": 9,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Alvorada%2C%20203%20%E2%80%93%20Vila%20Ol%C3%ADmpia%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1avI9TPjdQB0jDqlCFLqkwM5nbkLOqgYr?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-vila-olimpia-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
    "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-vila-olimpia.jpg",
-   "tabelao": false
+   "tabelao": true,
+   "descontoMin": 0.07,
+   "precoPromocional": false,
+   "decorado": false,
+   "hisHmp": {
+    "unidades": 9,
+    "nivel": 2,
+    "bonusComissao": 0.15,
+    "fluxo": "30/70 - 5% de ato",
+    "aPartirDe": 356782
+   }
   },
   {
    "nome": "VN Frei Caneca",
@@ -1346,13 +1409,44 @@
    "unidades": 12,
    "tabelao": true,
    "ultimasUnidades": false
+  },
+  {
+   "nome": "Alameda Jaú",
+   "catalogo": "ALAMEDA JAÚ",
+   "bairro": "Jardins",
+   "endereco": "Alameda Jaú, 20",
+   "status": "pronto",
+   "categorias": "HMP",
+   "tipologias": "studio, 1 dorm.",
+   "mapa": "https://www.google.com/maps/search/?api=1&query=Alameda%20Ja%C3%BA%2C%2020%20%E2%80%93%20Jardins%2C%20S%C3%A3o%20Paulo%20-%20SP",
+   "pasta": "https://drive.google.com/drive/folders/1Y3xE9YxQ5gQtkQ1wkyyy0rQsfhtv_HPI?usp=share_link",
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-jau.jpg",
+   "tabela": "",
+   "metragemMin": 25.0,
+   "metragemMax": 25.68,
+   "aPartirDe": 473152,
+   "descontoMax": 0.12,
+   "descontoMin": 0.12,
+   "precoPromocional": false,
+   "decorado": false,
+   "unidades": 6,
+   "tabelao": true,
+   "ultimasUnidades": false,
+   "hisHmp": {
+    "unidades": 6,
+    "nivel": 3,
+    "bonusComissao": 0.1,
+    "fluxo": "30/70 - 10% de ato",
+    "aPartirDe": 473152
+   }
   }
  ],
  "campanha": "Tabelão de Dezembro",
  "campanhaArtigo": "no",
  "fontes": [
   "Tabelão Geral de Estoque dez/26 (tabela 03/12/2026)",
-  "Tabelão VN Millennium dezembro/2026"
+  "Tabelão VN Millennium dezembro/2026",
+  "Tabelão HIS/HMP dez/26 (tabela 03/12/2026)"
  ],
  "tabelas": [
   {
@@ -1364,6 +1458,11 @@
    "titulo": "Tabelão VN Millennium",
    "sub": "PDF · 10 unidades disponíveis",
    "arquivo": "/materiais/tabelao-vn-millennium-dezembro-2026.pdf"
+  },
+  {
+   "titulo": "Tabelão HIS/HMP",
+   "sub": "PDF · 78 unidades enquadradas · até +20% de comissão",
+   "arquivo": "/materiais/tabelao-his-hmp-dezembro-2026.pdf"
   }
  ]
 }
