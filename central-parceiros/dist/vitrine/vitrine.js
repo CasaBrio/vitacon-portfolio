@@ -82,7 +82,7 @@
         unidades: it.unidades || 0,
         his: it.hisHmp || null,
         ultimas: !!it.ultimasUnidades,
-        mapa: it.mapa, pasta: it.pasta, tabela: it.tabela, foto: it.foto || '',
+        mapa: it.mapa, pasta: it.pasta, tabela: it.tabela, tabelaFonte: it.tabelaFonte || '', foto: it.foto || fotosVtc[slug] || '',
         slug,
         explorar: slug && c.presentationAvailable !== false ? APRESENTACAO(slug) : '',
         book: slug ? books[slug] || '' : ''
@@ -110,11 +110,12 @@
       : cheapest
       ? `${n} empreendimentos selecionados, a partir de ${brl(cheapest.preco)} no ${cheapest.nome}${cheapest.nome.toLowerCase().includes(cheapest.bairro.toLowerCase()) ? '' : ` (${cheapest.bairro})`}. Cada andar da torre é um empreendimento: toque para ver.`
       : 'Cada andar da torre é um empreendimento. Toque para ver.';
+    if (!campanha && data.notaValores) $('vit-sub').textContent = `Valores “a partir de” das tabelas de ${mes.toLowerCase()}, sem desconto. Filtre pelo perfil do seu cliente, baixe a tabela do empreendimento ou peça as unidades no WhatsApp.`;
     $('vit-month').textContent = campanha ? `Preços ${campanha} · ${mes.toLowerCase()}` : mes ? `Valores de ${mes.toLowerCase()}` : 'Valores do mês';
     if (campanha) $('vit-sub').textContent = `Valores “a partir de” já com o desconto da ${campanha}. Filtre pelo perfil do seu cliente e peça as unidades direto no WhatsApp.`;
     defaultPara = campanha ? `TABELÃO ${campanha.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : mes ? `CATÁLOGO ${mes.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : 'SELEÇÃO PARA PARCEIROS';
     const fontes = (data.fontes || []).join(' e ');
-    $('note').textContent = `${data.aviso || 'Estoque, valores e condições sujeitos a confirmação.'} ${fontes ? `Valores dos tabelões: ${fontes}; preços “a partir de” já com o desconto da campanha e metragens das unidades disponíveis. Unidades HIS/HMP exigem enquadramento do comprador.` : `Valores do catálogo ${mes}.`} Material de uso exclusivo de corretores e imobiliárias parceiras.`;
+    $('note').textContent = `${data.aviso || 'Estoque, valores e condições sujeitos a confirmação.'} ${fontes ? `Valores dos tabelões: ${fontes}; preços “a partir de” já com o desconto da campanha e metragens das unidades disponíveis. Unidades HIS/HMP exigem enquadramento do comprador.` : (data.notaValores || `Valores das tabelas de ${mes.toLowerCase()}.`)} Material de uso exclusivo de corretores e imobiliárias parceiras.`;
     const stats = campanha ? [
       [units || n, units ? 'unidades na campanha' : 'empreendimentos'],
       ['até ' + pct(maxDisc), 'de desconto ' + campanha],
@@ -124,7 +125,7 @@
       [n, 'empreendimentos'],
       [count('pronto'), 'prontos para morar'],
       [count('obras'), 'em obras'],
-      ['até ' + pct(maxDisc), 'de desconto']
+      maxDisc ? ['até ' + pct(maxDisc), 'de desconto'] : [new Set(D.map(e => e.bairro)).size, 'bairros de São Paulo']
     ];
     $('stats').innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
     ['pronto', 'obras', 'lanc'].forEach(k => { $('st-' + k).hidden = !count(k); const l = $('lg-' + k); if (l) l.hidden = !count(k); });
@@ -163,7 +164,7 @@
     const by = (f, desc) => [...D].sort((a, b) => desc ? f(b) - f(a) : f(a) - f(b))[0];
     const items = [
       ['Menor ticket', by(e => e.preco), e => `${S[e.st]} · ${e.bairro} · a partir de ${brl(e.preco)}`],
-      ['Maior desconto', by(e => e.desconto, true), e => `até ${pct(e.desconto)} off · ${e.bairro} · a partir de ${brl(e.preco)}`],
+      ['Maior desconto', by(e => e.desconto, true), e => e.desconto ? `até ${pct(e.desconto)} off · ${e.bairro} · a partir de ${brl(e.preco)}` : ''],
       ['Bônus HIS/HMP', by(e => e.his ? -e.his.bonusComissao * 1e8 - e.preco : 1e15), e => e.his ? `+${pct(e.his.bonusComissao)} de comissão · ${e.bairro} · a partir de ${brl(e.preco)}` : ''],
       ['Últimas unidades', D.find(e => e.ultimas), e => `${S[e.st]} · ${e.bairro} · a partir de ${brl(e.preco)}`],
       ['Maior metragem', by(e => e.max || 0, true), e => `até ${m2(e.max)} m² · ${e.bairro} · a partir de ${brl(e.preco)}`]
@@ -194,6 +195,27 @@
     }).join('');
   }
 
+
+  /* Tabelas do mês para download (campo "tabelasMes") e catálogo de lojas (campo "lojas"). Some se o JSON não trouxer. */
+  function tabelasMes(data) {
+    const sec = $('tabelas-sec'), T = Array.isArray(data.tabelasMes) ? data.tabelasMes : [];
+    if (!sec) return;
+    const lj = data.lojas;
+    if (!T.length && !lj) { sec.hidden = true; return; }
+    const mes = (data.mes || '').toLowerCase();
+    $('tab-month').textContent = `Tabelas de ${mes}`;
+    const n = T.reduce((s, g) => s + g.tabelas.length, 0);
+    $('tab-sub').textContent = `${n} tabelas de ${mes} de ${T.length} empreendimentos, como saem do CVCRM: fluxo geral, fluxo padrão e as tabelas especiais, de decorado, à vista, adimplência e HIS/HMP. Confirme disponibilidade e condições antes da proposta.`;
+    $('lojas-box').innerHTML = lj ? `<div><div class="eyebrow">Lojas</div><h3>${esc(lj.titulo)}</h3><p>${esc(lj.resumo || '')}</p></div><a class="btn btn-primary" href="${esc(lj.arquivo)}" download>↓ Baixar catálogo de lojas (PDF)</a>` : '';
+    $('lojas-box').hidden = !lj;
+    $('tab-list').innerHTML = T.map(g => `<details class="tab-g" id="tab-${esc(g.slug)}"><summary><b>${esc(g.empreendimento)}</b><span>${g.tabelas.length} ${g.tabelas.length > 1 ? 'tabelas' : 'tabela'}</span></summary>
+      <ul>${g.tabelas.map(t => `<li><a href="${esc(t.arquivo)}" target="_blank" rel="noopener">${esc(t.titulo)} ↗</a><small>${t.unidades} ${t.unidades === 1 ? 'unidade disponível' : 'unidades disponíveis'}</small></li>`).join('')}</ul></details>`).join('');
+    const q = $('tab-q');
+    if (q) q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      $('tab-list').querySelectorAll('.tab-g').forEach(d => { d.hidden = !!v && !d.querySelector('b').textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(v); });
+    });
+  }
 
   /* Portfólio completo: empreendimentos do catálogo que não estão na campanha do mês nem nos lançamentos em destaque.
      Sem preço (valores sob consulta); a lista vem de catalogo-projetos.js e se atualiza sozinha quando o tabelão muda. */
@@ -356,7 +378,7 @@
           <div><small>Metragem</small><b>${e.min === e.max ? m2(e.min) : m2(e.min) + '–' + m2(e.max)} m²</b></div>
           <div class="price"><small>A partir de</small><b>${brl(e.preco)}</b></div>
         </div>
-        <div class="meta">${esc(e.tipologias)}${e.desconto ? ` · <b>até ${pct(e.desconto)} de desconto</b>` : ''}${e.unidades ? ` · ${e.unidades} ${e.unidades > 1 ? 'unidades' : 'unidade'}` : ''}</div>
+        <div class="meta">${[esc(e.tipologias), e.desconto ? `<b>até ${pct(e.desconto)} de desconto</b>` : '', e.unidades ? `${e.unidades} ${e.unidades > 1 ? 'unidades disponíveis' : 'unidade disponível'}` : ''].filter(Boolean).join(' · ')}</div>
         <div class="meta cat">${esc(e.categorias)}</div>
         ${e.his ? `<div class="his"><b>HIS/HMP · Nível ${e.his.nivel} · +${pct(e.his.bonusComissao)} de comissão</b><small>${e.his.unidades} ${e.his.unidades > 1 ? 'unidades' : 'unidade'} · fluxo ${esc(e.his.fluxo)} · exige enquadramento</small></div>` : ''}
         ${e.promo ? `<div class="promo">Preço promocional${campanha ? ' ' + esc(campanha) : ''}${e.decorado ? ' · unidades decoradas e com renda' : ''}</div>` : ''}
@@ -367,7 +389,7 @@
         </div>`)(comissao(e))}
         <div class="links">
           <a class="card-links-visit" href="${esc(waVisita(e.nome))}" target="_blank" rel="noopener">Agendar visita ↗</a>
-          ${e.tabela ? `<a href="${esc(e.tabela)}" target="_blank" rel="noopener">Tabela do mês ↗</a>` : ''}
+          ${e.tabela ? `<a href="${esc(e.tabela)}" target="_blank" rel="noopener" title="${esc(e.tabelaFonte)}">Tabela de ${esc((window.__MES__ || 'do mês').toLowerCase())} ↗</a>` : ''}
           ${e.explorar ? `<a href="${esc(e.explorar)}">Explorar projeto</a>` : ''}
           ${e.book ? `<a href="${esc(e.book)}" target="_blank" rel="noopener">Book ↗</a>` : ''}
           ${e.pasta ? `<a href="${esc(e.pasta)}" target="_blank" rel="noopener">Materiais ↗</a>` : ''}
@@ -435,6 +457,8 @@
 
   fetch('/vitrine/oportunidades.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
     build(data);
+    window.__MES__ = (data.mes || '').split('/')[0];
+    tabelasMes(data);
     header(data); picks(); launches(); portfolio(data); buildTower();
     [...new Set(D.map(e => e.bairro).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt')).forEach(b => fB.add(new Option(b, b)));
     document.querySelector('.seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { setStatus(b.dataset.st); render(); } });

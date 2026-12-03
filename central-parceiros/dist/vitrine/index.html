@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a night-time tower (one floor per empreendimento) opens the page, then a filterable vitrine of cards that hands off to the Central de Parceiros. Light look (since 18/11/2026); the Black November blocks keep a black panel as the campaign mark. */
+/* Layout: a night-time tower (one floor per empreendimento) opens the page, then a filterable vitrine of cards that hands off to the Central de Parceiros. Light look (since 18/11/2026); the campaign blocks keep a black panel as the campaign mark. */
 :root{
   --night:#f6f4ef;
   --night-2:#ffffff;
@@ -391,7 +391,7 @@ html{scroll-behavior:smooth}
 .signup .eyebrow{color:var(--accent)}
 .signup .btn{font-size:15px;padding:15px 22px}
 @media (max-width:620px){.signup{grid-template-columns:1fr;padding:22px}}
-/* Campanha do mês (Black November) */
+/* Campanha do mês (aparece só quando oportunidades.json traz "campanha") */
 .bn-strip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#000;border:1px solid var(--accent);border-radius:999px;padding:6px 12px 6px 6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
 .bn-strip b{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 9px;font-weight:600}
 .bn{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;background:linear-gradient(135deg,#000 0%,#000 55%,color-mix(in srgb,var(--accent) 22%,#000));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:18px;padding:24px}
@@ -414,6 +414,24 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){.bn{grid-template-columns:1fr}}
 @media (max-width:620px){.bn-links{grid-template-columns:1fr}}
 
+/* Tabelas do mês e lojas */
+.lojas-box{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 22px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,#fff),#fff 70%);margin-bottom:14px}
+.lojas-box h3{margin:4px 0 4px;font-size:20px}.lojas-box p{margin:0;color:var(--muted)}
+.tab-tools{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.tab-tools input{flex:1;max-width:360px;font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg)}
+.tab-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.tab-g{border:1px solid var(--line);border-radius:12px;background:var(--night-2);box-shadow:var(--shadow)}
+.tab-g summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-size:14.5px}
+.tab-g summary::-webkit-details-marker{display:none}
+.tab-g summary span{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.tab-g[open] summary{border-bottom:1px solid var(--line)}
+.tab-g ul{list-style:none;margin:0;padding:8px 14px 12px;display:grid;gap:8px}
+.tab-g li{display:flex;flex-direction:column}
+.tab-g li a{font-weight:600;font-size:14px}
+.tab-g li small{color:var(--muted);font-size:12px}
+@media (max-width:900px){.tab-list{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.tab-list{grid-template-columns:1fr}.lojas-box{grid-template-columns:1fr}}
+
 /* Tema claro: ajustes finos */
 .pick,.card,.launch,.comm-card,.steps3 li,.path,.faq details,.nw-item,.nw-chip,.perfil,.mgr,.portf-card{box-shadow:var(--shadow)}
 .card:hover,.pick:hover,.portf-card:hover{border-color:var(--glass);box-shadow:0 2px 4px rgba(21,24,58,.06),0 14px 34px rgba(21,24,58,.10)}
@@ -432,7 +450,7 @@ html{scroll-behavior:smooth}
 .demo{background:linear-gradient(135deg,color-mix(in srgb,var(--glass) 14%,#fff),#fff 65%)}
 .signup{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,#fff),#fff 70%)}
 .card-comm{background:color-mix(in srgb,var(--pronto) 7%,#fff)}
-/* Blocos da Black November continuam pretos (identidade da campanha) */
+/* Blocos da campanha do mês continuam pretos */
 .bn,.bn-strip{--fg:#f4f4f8;--muted:#b9bccf;--line:#34364a;--accent:#ff8a3d;--accent-ink:#1a0f05;color:var(--fg)}
 .off{color:#ff8a3d;border-color:#ff8a3d}
 /* Portfólio completo (fora da campanha) */
@@ -630,9 +648,19 @@ html{scroll-behavior:smooth}
     <div class="grid" id="grid"><div class="loading">Carregando as oportunidades do mês…</div></div>
   </section>
 
+  <section aria-labelledby="h-tab" id="tabelas-sec">
+    <div class="sec-head">
+      <div><div class="eyebrow" id="tab-month">Tabelas do mês</div><h2 id="h-tab">Tabelas para baixar</h2>
+      <p id="tab-sub">Tabelas de preços dos empreendimentos, direto do CVCRM.</p></div>
+    </div>
+    <div class="lojas-box" id="lojas-box" hidden></div>
+    <div class="tab-tools"><input id="tab-q" type="search" placeholder="Buscar empreendimento" aria-label="Buscar empreendimento nas tabelas" autocomplete="off"></div>
+    <div class="tab-list" id="tab-list"></div>
+  </section>
+
   <section aria-labelledby="h-portf" id="portfolio">
     <div class="sec-head">
-      <div><div class="eyebrow">Além da campanha do mês</div><h2 id="h-portf">Portfólio completo Vitacon</h2>
+      <div><div class="eyebrow">Além da seleção do mês</div><h2 id="h-portf">Portfólio completo Vitacon</h2>
       <p id="portf-sub">Outros empreendimentos que você também pode oferecer. Valores e unidades sob consulta: peça a tabela atualizada direto ao Luigi.</p></div>
     </div>
     <div class="filters">

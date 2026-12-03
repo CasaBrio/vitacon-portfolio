@@ -60,3 +60,19 @@ O desconto gravado é o que o valor de cada linha aplica sobre a tabela. Se a co
 - /admin/parceiros/ → o Luigi vê os cadastros novos (aba "A conferir"), marca como conferido, exporta a lista em CSV (abre no Excel), cria acessos manualmente, ativa ou desativa parceiros e vê as páginas enviadas e as aberturas.
 - Banco: rodar `parceiros-schema.sql` uma vez no Supabase (SQL Editor).
 - Supabase > Authentication: o cadastro por e-mail precisa ficar habilitado. O e-mail do parceiro é confirmado pelo painel (admin_ativar_login) e as novas senhas provisórias saem pelo painel (admin_nova_senha), sem depender de envio de e-mail.
+
+
+## Vitrine · tabelas normais do mês (dezembro/2026)
+
+Sem campanha de desconto ativa, a vitrine usa as tabelas normais exportadas do CVCRM:
+
+```sh
+python3 scripts/import-dezembro.py <pasta com os PDFs do CVCRM>
+```
+
+- Entram só as tabelas com "DEZEMBRO" no nome; tabelas vazias (só cabeçalho) ficam de fora.
+- "A partir de" = menor VALOR TOTAL entre as unidades Disponível (sem lojas) da tabela geral de cada empreendimento
+  (fluxo geral / fluxo padrão / tabela do mês; se não houver, a tabela especial de dezembro).
+- Todas as tabelas de dezembro com unidades ficam para download em `/materiais/tabelas-dezembro-2026/` (campo `tabelasMes`).
+- Catálogo de lojas do mês: campo `lojas` em `oportunidades.json`.
+- Quando sair a tabela de descontos, preencher de novo os campos de campanha (`campanha`, `materiais`, `tabelas`, descontos por item).
