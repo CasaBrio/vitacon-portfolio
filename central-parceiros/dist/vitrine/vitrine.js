@@ -30,8 +30,9 @@
   const comissao = e => { const t = COMISSAO[e.st === 'lanc' ? 'lanc' : 'estoque']; return {pf: e.preco * t.pf, pj: e.preco * t.pj, t}; };
   const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   const waVisita = n => wa(`Olá Luigi, sou corretor(a) parceiro(a) e quero agendar uma visita ao ${n} com o meu cliente.\nMeu nome: \nData e horário de preferência: \nPerfil do cliente (morar ou investir): `);
-  let campanha = '';
-  const waTabela = n => wa(`Olá Luigi, sou parceiro e tenho cliente com perfil para o ${n}${campanha ? ' na ' + campanha : ''}. Pode me enviar as unidades disponíveis e as condições?`);
+  let campanha = '', art = 'na';
+  const naCampanha = () => `${art} ${campanha}`;
+  const waTabela = n => wa(`Olá Luigi, sou parceiro e tenho cliente com perfil para o ${n}${campanha ? ' ' + naCampanha() : ''}. Pode me enviar as unidades disponíveis e as condições?`);
   const offTxt = e => e.desconto ? (e.dmin && e.dmin !== e.desconto ? `${pct(e.dmin)} a ${pct(e.desconto)} off` : `${pct(e.desconto)} off`) : (e.promo ? 'Preço promocional' : '');
 
   const catalog = Array.isArray(window.CATALOGO_PROJETOS) ? window.CATALOGO_PROJETOS : [];
@@ -76,6 +77,8 @@
         min: it.metragemMin, max: it.metragemMax,
         preco: it.aPartirDe,
         desconto: it.descontoMax || 0,
+        camp: !!it.tabelao || !!it.descontoMax || !!it.precoPromocional,
+        avista: it.aVista || 0,
         dmin: it.descontoMin || 0,
         promo: !!it.precoPromocional,
         decorado: !!it.decorado,
@@ -92,33 +95,35 @@
 
   function header(data) {
     const n = D.length, mes = data.mes || '';
-    const cheapest = [...D].sort((a, b) => a.preco - b.preco)[0];
+    campanha = data.campanha || ''; art = data.campanhaArtigo || 'na';
+    const C = campanha ? D.filter(e => e.camp) : D;
+    const cheapest = [...C].sort((a, b) => a.preco - b.preco)[0];
     const maxDisc = Math.max(0, ...D.map(e => e.desconto));
     const count = k => D.filter(e => e.st === k).length;
-    campanha = data.campanha || '';
-    const units = D.reduce((s, e) => s + (e.unidades || 0), 0);
+    const units = C.reduce((s, e) => s + (e.unidades || 0), 0);
     const maxBonus = Math.max(0, ...D.map(e => e.his ? e.his.bonusComissao : 0));
     $('h1-n').textContent = n;
     if (campanha) {
-      $('h1').innerHTML = `${n} prédios. <em>Até ${pct(maxDisc)} off</em> na ${esc(campanha)}.`;
+      $('h1').innerHTML = `${n} prédios. <em>Até ${pct(maxDisc)} off</em> ${esc(naCampanha())}.`;
       $('bn-strip').hidden = false;
       $('bn-strip-name').textContent = campanha.toUpperCase();
       $('bn-strip-mes').textContent = `Vitacon · ${mes.toLowerCase()}`;
     }
     $('lede').textContent = campanha && cheapest
-      ? `${units ? units + ' unidades' : n + ' empreendimentos'} com preço ${campanha}, a partir de ${brl(cheapest.preco)} no ${cheapest.nome}${cheapest.nome.toLowerCase().includes(cheapest.bairro.toLowerCase()) ? '' : ` (${cheapest.bairro})`}. Cada andar da torre é um empreendimento: toque para ver.`
+      ? `${units ? units + ' unidades' : n + ' empreendimentos'} com desconto ${naCampanha()}, em ${C.length} empreendimentos, a partir de ${brl(cheapest.preco)} no ${cheapest.nome}${cheapest.nome.toLowerCase().includes(cheapest.bairro.toLowerCase()) ? '' : ` (${cheapest.bairro})`}. Cada andar da torre é um empreendimento: toque para ver.`
       : cheapest
       ? `${n} empreendimentos selecionados, a partir de ${brl(cheapest.preco)} no ${cheapest.nome}${cheapest.nome.toLowerCase().includes(cheapest.bairro.toLowerCase()) ? '' : ` (${cheapest.bairro})`}. Cada andar da torre é um empreendimento: toque para ver.`
       : 'Cada andar da torre é um empreendimento. Toque para ver.';
     if (!campanha && data.notaValores) $('vit-sub').textContent = `Valores “a partir de” das tabelas de ${mes.toLowerCase()}, sem desconto. Filtre pelo perfil do seu cliente, baixe a tabela do empreendimento ou peça as unidades no WhatsApp.`;
-    $('vit-month').textContent = campanha ? `Preços ${campanha} · ${mes.toLowerCase()}` : mes ? `Valores de ${mes.toLowerCase()}` : 'Valores do mês';
-    if (campanha) $('vit-sub').textContent = `Valores “a partir de” já com o desconto da ${campanha}. Filtre pelo perfil do seu cliente e peça as unidades direto no WhatsApp.`;
-    defaultPara = campanha ? `TABELÃO ${campanha.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : mes ? `CATÁLOGO ${mes.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : 'SELEÇÃO PARA PARCEIROS';
+    $('vit-month').textContent = campanha ? `${campanha} · ${mes.toLowerCase()}` : mes ? `Valores de ${mes.toLowerCase()}` : 'Valores do mês';
+    if (campanha) $('vit-sub').textContent = `Maiores descontos primeiro. Nos ${C.length} empreendimentos com selo, o “a partir de” já tem o desconto ${naCampanha()}; os demais mostram o valor cheio da tabela de ${mes.toLowerCase().split('/')[0]}. Filtre pelo perfil do seu cliente e peça as unidades no WhatsApp.`;
+    defaultPara = campanha ? `${/^tabel/i.test(campanha) ? '' : 'TABELÃO '}${campanha.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : mes ? `CATÁLOGO ${mes.toUpperCase()} · SELEÇÃO PARA PARCEIROS` : 'SELEÇÃO PARA PARCEIROS';
     const fontes = (data.fontes || []).join(' e ');
-    $('note').textContent = `${data.aviso || 'Estoque, valores e condições sujeitos a confirmação.'} ${fontes ? `Valores dos tabelões: ${fontes}; preços “a partir de” já com o desconto da campanha e metragens das unidades disponíveis. Unidades HIS/HMP exigem enquadramento do comprador.` : (data.notaValores || `Valores das tabelas de ${mes.toLowerCase()}.`)} Material de uso exclusivo de corretores e imobiliárias parceiras.`;
+    $('note').textContent = `${data.aviso || 'Estoque, valores e condições sujeitos a confirmação.'} ${fontes ? `Valores dos tabelões: ${fontes}; preços “a partir de” já com o desconto da campanha e metragens das unidades do tabelão. ${data.notaValores ? 'Empreendimentos sem selo: ' + data.notaValores : ''}` : (data.notaValores || `Valores das tabelas de ${mes.toLowerCase()}.`)} Material de uso exclusivo de corretores e imobiliárias parceiras.`;
     const stats = campanha ? [
-      [units || n, units ? 'unidades na campanha' : 'empreendimentos'],
-      ['até ' + pct(maxDisc), 'de desconto ' + campanha],
+      [units || n, units ? 'unidades com desconto' : 'empreendimentos'],
+      ['até ' + pct(maxDisc), 'de desconto'],
+      [C.length, 'empreendimentos com desconto'],
       ...(maxBonus ? [['+' + pct(maxBonus), 'de comissão em HIS/HMP']] : []),
       [count('pronto'), 'prontos para morar']
     ] : [
@@ -141,28 +146,36 @@
   function campaignBox(data) {
     const m = data.materiais, box = $('bn-sec');
     if (!box) return;
-    if (!m || !campanha) { box.hidden = true; return; }
+    const T0 = Array.isArray(data.tabelas) ? data.tabelas : [];
+    if (!campanha || (!m && !T0.length)) { box.hidden = true; return; }
+    const mm = m || {};
+    if (!m) { const p = box.querySelector('.bn p'); if (p) p.textContent = 'Baixe os tabelões com todas as unidades, valores de tabela, valores com desconto e o percentual de cada unidade. Ideal para enviar à sua base.'; }
     $('bn-title').textContent = `${campanha} Vitacon`;
     const L = [
       ['apresentacao', 'Apresentação', 'Deck da campanha'],
       ['estoque', 'Materiais Estoque', 'Prontos e em obras'],
       ['lancamento', 'Materiais Lançamento', 'Novidades da carteira'],
       ['private', 'Materiais Private', 'Vitacon Private']
-    ].filter(([k]) => m[k]);
+    ].filter(([k]) => mm[k]);
     const T = Array.isArray(data.tabelas) ? data.tabelas : [];
-    $('bn-links').innerHTML = T.map(t => `<a class="dl" href="${esc(t.arquivo)}" download><b>↓ ${esc(t.titulo)}</b><span>${esc(t.sub || '')}</span></a>`).join('') + L.map(([k, t, s]) => `<a href="${esc(m[k])}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><span>${esc(s)}</span></a>`).join('') +
-      (m.todos ? `<a class="all" href="${esc(m.todos)}" target="_blank" rel="noopener"><b>Abrir todos os links ↗</b><span>${esc(m.todos.replace(/^https?:\/\//, ''))}</span></a>` : '');
+    $('bn-links').innerHTML = T.map(t => `<a class="dl" href="${esc(t.arquivo)}" download><b>↓ ${esc(t.titulo)}</b><span>${esc(t.sub || '')}</span></a>`).join('') + L.map(([k, t, s]) => `<a href="${esc(mm[k])}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><span>${esc(s)}</span></a>`).join('') +
+      (mm.todos ? `<a class="all" href="${esc(mm.todos)}" target="_blank" rel="noopener"><b>Abrir todos os links ↗</b><span>${esc(mm.todos.replace(/^https?:\/\//, ''))}</span></a>` : '');
     const tb = $('tab-btns');
     if (tb) tb.innerHTML = T.map((t, i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-primary'}" href="${esc(t.arquivo)}" download>↓ ${esc(t.titulo)}</a>`).join('');
     const top = $('bn-cta');
-    if (top && m.todos) { top.href = m.todos; top.hidden = false; top.textContent = `Materiais ${campanha} ↗`; }
+    if (top && mm.todos) { top.href = mm.todos; top.hidden = false; top.textContent = `Materiais ${campanha} ↗`; }
+    else if (top && T.length) { top.href = T[0].arquivo; top.setAttribute('download', ''); top.removeAttribute('target'); top.hidden = false; top.textContent = `↓ Baixar ${campanha}`; }
     box.hidden = false;
   }
 
   function picks() {
     if (!D.length) { $('picks').closest('section').hidden = true; return; }
     const by = (f, desc) => [...D].sort((a, b) => desc ? f(b) - f(a) : f(a) - f(b))[0];
-    const items = [
+    const top = campanha ? [...D].filter(e => e.desconto).sort((a, b) => b.desconto - a.desconto || a.preco - b.preco) : [];
+    const items = campanha ? [
+      ...top.slice(0, 3).map((e, i) => [i ? 'Desconto em destaque' : 'Maior desconto', e, e => `até ${pct(e.desconto)} off · ${e.bairro} · a partir de ${brl(e.preco)}`]),
+      ['Menor ticket', by(e => e.preco), e => `${e.desconto ? pct(e.desconto) + ' off · ' : ''}${e.bairro} · a partir de ${brl(e.preco)}`]
+    ] : [
       ['Menor ticket', by(e => e.preco), e => `${S[e.st]} · ${e.bairro} · a partir de ${brl(e.preco)}`],
       ['Maior desconto', by(e => e.desconto, true), e => e.desconto ? `até ${pct(e.desconto)} off · ${e.bairro} · a partir de ${brl(e.preco)}` : ''],
       ['Bônus HIS/HMP', by(e => e.his ? -e.his.bonusComissao * 1e8 - e.preco : 1e15), e => e.his ? `+${pct(e.his.bonusComissao)} de comissão · ${e.bairro} · a partir de ${brl(e.preco)}` : ''],
@@ -211,7 +224,7 @@
       <div class="lojas-btns"><a class="btn btn-primary" href="${esc(lj.arquivo)}" download>↓ Baixar catálogo de lojas (PDF)</a><a class="btn btn-ghost" href="${esc(lj.arquivo)}" target="_blank" rel="noopener">Abrir para ver ↗</a>${T.length ? '<a class="btn btn-ghost" href="#tabelas-sec">Tabelas de ' + esc(mes.split('/')[0]) + ' ↓</a>' : ''}</div>` : '';
     $('lojas-sec').hidden = !lj;
     $('lojas-cta').hidden = !lj;
-    $('tab-list').innerHTML = T.map(g => `<details class="tab-g" id="tab-${esc(g.slug)}"><summary><b>${esc(g.empreendimento)}</b><span>${g.tabelas.length} ${g.tabelas.length > 1 ? 'tabelas' : 'tabela'}</span></summary>
+    $('tab-list').innerHTML = T.map(g => `<details class="tab-g${g.destaque ? ' hl' : ''}" id="tab-${esc(g.slug)}"${g.destaque ? ' open' : ''}><summary><b>${esc(g.empreendimento)}</b><span>${g.tabelas.length} ${g.tabelas.length > 1 ? 'tabelas' : 'tabela'}</span></summary>
       <ul>${g.tabelas.map(t => `<li><a href="${esc(t.arquivo)}" target="_blank" rel="noopener">${esc(t.titulo)} ↗</a><small>${t.unidades} ${t.unidades === 1 ? 'unidade disponível' : 'unidades disponíveis'}</small></li>`).join('')}</ul></details>`).join('');
     const q = $('tab-q');
     if (q) q.addEventListener('input', () => {
@@ -236,7 +249,7 @@
       .map(p => ({...p, fase: FASE[p.phase] || 'futuro', nome: nice(p.name.replace(/\s+—\s+/, ' · '))}))
       .sort((a, b) => ordem.indexOf(a.fase) - ordem.indexOf(b.fase) || a.nome.localeCompare(b.nome, 'pt'));
     if (!P.length) { sec.hidden = true; return; }
-    if (campanha) $('portf-sub').textContent = `Além dos ${D.length} empreendimentos da ${campanha}, estes também fazem parte do portfólio Vitacon. Valores e unidades sob consulta: peça a tabela atualizada direto ao Luigi.`;
+    if (campanha) $('portf-sub').textContent = `Além dos ${D.length} empreendimentos da vitrine, estes também fazem parte do portfólio Vitacon. Valores e unidades sob consulta: peça a tabela atualizada direto ao Luigi.`;
     const n = k => P.filter(p => p.fase === k).length;
     $('portf-seg').innerHTML = Object.entries(FASE_SEG).filter(([k]) => k === 'all' || n(k))
       .map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${k === portfFase}">${esc(t)}${k === 'all' ? '' : ` (${n(k)})`}</button>`).join('');
@@ -356,6 +369,7 @@
 
   /* Vitrine */
   const grid = $('grid'), count = $('count'), fB = $('f-bairro'), fT = $('f-ticket'), fS = $('f-sort');
+  const sortDefault = () => campanha && D.some(e => e.desconto) ? 'desconto' : 'preco';
   function list() {
     const pf = PERFIS.find(p => p.id === perfil);
     const r = D.filter(e => (!pf || pf.ok(e)) && (st === 'all' || e.st === st) && (!fB.value || e.bairro === fB.value) && (!fT.value || e.preco <= +fT.value));
@@ -363,7 +377,7 @@
     return r.sort(
       s === 'bairro' ? (a, b) => a.bairro.localeCompare(b.bairro, 'pt') || a.preco - b.preco
       : s === 'metragem' ? (a, b) => (b.max || 0) - (a.max || 0)
-      : s === 'desconto' ? (a, b) => b.desconto - a.desconto
+      : s === 'desconto' ? (a, b) => b.desconto - a.desconto || (b.promo - a.promo) || a.preco - b.preco
       : (a, b) => a.preco - b.preco);
   }
   function render() {
@@ -384,7 +398,8 @@
         <div class="meta">${[esc(e.tipologias), e.desconto ? `<b>até ${pct(e.desconto)} de desconto</b>` : '', e.unidades ? `${e.unidades} ${e.unidades > 1 ? 'unidades disponíveis' : 'unidade disponível'}` : ''].filter(Boolean).join(' · ')}</div>
         <div class="meta cat">${esc(e.categorias)}</div>
         ${e.his ? `<div class="his"><b>HIS/HMP · Nível ${e.his.nivel} · +${pct(e.his.bonusComissao)} de comissão</b><small>${e.his.unidades} ${e.his.unidades > 1 ? 'unidades' : 'unidade'} · fluxo ${esc(e.his.fluxo)} · exige enquadramento</small></div>` : ''}
-        ${e.promo ? `<div class="promo">Preço promocional${campanha ? ' ' + esc(campanha) : ''}${e.decorado ? ' · unidades decoradas e com renda' : ''}</div>` : ''}
+        ${e.avista ? `<div class="promo">À vista a partir de <b>${brl(e.avista)}</b></div>` : ''}
+        ${e.promo ? `<div class="promo">Preço promocional${campanha ? ' ' + esc(naCampanha()) : ''}${e.decorado ? ' · unidades decoradas e com renda' : ''}</div>` : ''}
         ${(c => `<div class="card-comm" title="Estimativa sobre o valor a partir de, sem bonificações de campanha">
           <span class="comm-label">Sua comissão a partir de</span>
           <span><small>PF ${pct(c.t.pf).replace('%', '')}%</small> <b>${reais(c.pf)}</b></span>
@@ -404,7 +419,7 @@
       </article>`).join('') : '<div class="empty">Nenhum empreendimento com esses filtros. Tente outro bairro ou ticket.</div>';
   }
   function renderPerfis() {
-    $('perfis').innerHTML = PERFIS.map(p => `<button type="button" class="perfil" data-p="${p.id}" aria-pressed="${perfil === p.id}"><b>${esc(p.nome)}</b><span>${esc(p.sub)}</span><small>${D.filter(p.ok).length} empreendimentos</small></button>`).join('');
+    $('perfis').innerHTML = PERFIS.filter(p => D.some(p.ok)).map(p => `<button type="button" class="perfil" data-p="${p.id}" aria-pressed="${perfil === p.id}"><b>${esc(p.nome)}</b><span>${esc(p.sub)}</span><small>${D.filter(p.ok).length} empreendimentos</small></button>`).join('');
     const pf = PERFIS.find(p => p.id === perfil), box = $('perfil-arg');
     box.hidden = !pf;
     if (pf) box.innerHTML = `<div><div class="eyebrow">Argumento para o ${esc(pf.nome.toLowerCase())}</div><p>${esc(pf.arg)}</p></div><button type="button" id="perfil-clear">Ver todos</button>`;
@@ -469,6 +484,7 @@
     renderPerfis();
     $('perfis').addEventListener('click', ev => { const b = ev.target.closest('.perfil'); if (!b) return; setPerfil(perfil === b.dataset.p ? '' : b.dataset.p); render(); });
     $('perfil-arg').addEventListener('click', ev => { if (ev.target.id === 'perfil-clear') { setPerfil(''); render(); } });
+    fS.value = sortDefault();
     render(); applyHash();
     addEventListener('hashchange', applyHash);
   }).catch(() => {

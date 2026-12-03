@@ -7,6 +7,23 @@
  "notaValores": "Valores “a partir de” das tabelas normais de dezembro/2026 (sem desconto), exportadas do CVCRM em 03/12/2026: menor valor total entre as unidades disponíveis da tabela geral de cada empreendimento. Lojas ficam fora do “a partir de”.",
  "tabelasMes": [
   {
+   "empreendimento": "Tabelão de Dezembro · estoque com desconto",
+   "slug": "tabelao",
+   "destaque": true,
+   "tabelas": [
+    {
+     "titulo": "Tabelão de Estoque (16 empreendimentos)",
+     "arquivo": "/materiais/tabelao-estoque-dezembro-2026.pdf",
+     "unidades": 262
+    },
+    {
+     "titulo": "Tabelão VN Millennium",
+     "arquivo": "/materiais/tabelao-vn-millennium-dezembro-2026.pdf",
+     "unidades": 10
+    }
+   ]
+  },
+  {
    "empreendimento": "Housi Paulista",
    "slug": "housi-paulista",
    "tabelas": [
@@ -577,15 +594,19 @@
    "tipologias": "studio",
    "metragemMin": 17.8,
    "metragemMax": 44.46,
-   "aPartirDe": 778907,
+   "aPartirDe": 479000,
    "descontoMax": 0,
-   "unidades": 8,
+   "unidades": 9,
    "ultimasUnidades": false,
    "mapa": "",
    "pasta": "https://drive.google.com/drive/folders/1cICDYPsYTKIsc47jv2NPlm-ehxZJJWOp?usp=sharing",
    "tabela": "/materiais/tabelas-dezembro-2026/housi-paulista-fluxo-padrao.pdf",
    "tabelaFonte": "Fluxo padrão",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/housi-paulista.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/housi-paulista.jpg",
+   "descontoMin": 0,
+   "precoPromocional": true,
+   "decorado": true,
+   "tabelao": true
   },
   {
    "nome": "H Bela Cintra",
@@ -595,17 +616,21 @@
    "status": "obras",
    "categorias": "Residencial",
    "tipologias": "studio, duplex / loft",
-   "metragemMin": 25.0,
+   "metragemMin": 28.56,
    "metragemMax": 141.9,
-   "aPartirDe": 1022900,
-   "descontoMax": 0,
-   "unidades": 42,
+   "aPartirDe": 822417,
+   "descontoMax": 0.25,
+   "unidades": 25,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Bela%20Cintra%2C%201425%20%E2%80%93%20Jardins%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1DoxUp6qLBGMegfRLUU-s3w-4u3GiCnZz?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-housi-bela-cintra-fluxo-geral-nr.pdf",
    "tabelaFonte": "Fluxo geral · NR",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-housi-bela-cintra.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-housi-bela-cintra.jpg",
+   "descontoMin": 0.25,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "ON Alvorada 183",
@@ -625,7 +650,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-alvorada-183-fluxo-padrao.pdf",
    "tabelaFonte": "Fluxo padrão",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "ON Brooklin",
@@ -637,15 +663,19 @@
    "tipologias": "studio",
    "metragemMin": 21.35,
    "metragemMax": 41.0,
-   "aPartirDe": 445838,
-   "descontoMax": 0,
+   "aPartirDe": 383420,
+   "descontoMax": 0.14,
    "unidades": 16,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Avenida%20Santo%20Amaro%2C%205200%20%E2%80%93%20Brooklin%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1UuM4EgsMCqBYEH0QsPKAd8B394EkCiEt?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/on-brooklin-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-brooklin.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-brooklin.jpg",
+   "descontoMin": 0.14,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "ON Cardoso de Melo",
@@ -665,7 +695,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-cardoso-de-melo-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "ON Domingos de Morais",
@@ -685,7 +716,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-domingos-de-morais-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "ON Flórida",
@@ -697,15 +729,19 @@
    "tipologias": "studios",
    "metragemMin": 19.44,
    "metragemMax": 25.79,
-   "aPartirDe": 439207,
-   "descontoMax": 0,
-   "unidades": 9,
+   "aPartirDe": 405534,
+   "descontoMax": 0.07,
+   "unidades": 11,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Santo%20Amaro%2C%203800%20%E2%80%93%20Brooklin%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1GmSK2D6xbn8akVtlfsl4Zcs9OfqYiZfm?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/on-florida-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-florida.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-florida.jpg",
+   "descontoMin": 0.07,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "ON Imarés",
@@ -725,7 +761,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-imares-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "ON Jardins",
@@ -733,19 +770,23 @@
    "bairro": "Jardins",
    "endereco": "Alameda Itu, 1.571",
    "status": "pronto",
-   "categorias": "Residencial",
+   "categorias": "NR / Residencial",
    "tipologias": "studio, 1 dorm., 2 dorms.",
-   "metragemMin": 19.97,
-   "metragemMax": 159.03,
-   "aPartirDe": 762474,
-   "descontoMax": 0,
-   "unidades": 12,
+   "metragemMin": 17.6,
+   "metragemMax": 159.0,
+   "aPartirDe": 586311,
+   "descontoMax": 0.27,
+   "unidades": 14,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Alameda%20Itu%2C%201.571%20%E2%80%93%20Jardins%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1LgMC87pPfOXIEKfJoDBmANpMWhrKu_Lf?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/on-jardins-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-jardins.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-jardins.jpg",
+   "descontoMin": 0.23,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "ON Jurupis",
@@ -765,7 +806,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-jurupis-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "ON Lorena",
@@ -785,7 +827,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-lorena-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "ON Maracatins",
@@ -797,15 +840,19 @@
    "tipologias": "studio",
    "metragemMin": 24.78,
    "metragemMax": 26.32,
-   "aPartirDe": 455982,
-   "descontoMax": 0,
+   "aPartirDe": 414944,
+   "descontoMax": 0.09,
    "unidades": 8,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Alameda%20dos%20Maracatins%2C%201424%20%E2%80%93%20Moema%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/17tHdKfH4lqAd4ms9myFtr4GDZbmcd-oB?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/on-maracatins-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-maracatins.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-maracatins.jpg",
+   "descontoMin": 0.09,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "ON Paulista",
@@ -817,15 +864,19 @@
    "tipologias": "studio, 2 dorms., 3 dorms.",
    "metragemMin": 23.49,
    "metragemMax": 70.77,
-   "aPartirDe": 684110,
-   "descontoMax": 0,
-   "unidades": 11,
+   "aPartirDe": 472036,
+   "descontoMax": 0.31,
+   "unidades": 15,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Avenida%20Bernardino%20de%20Campos%2C%20145%20%E2%80%93%20Para%C3%ADso%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1ec17ZUpalvZaJucSv0XRQth7sGyrfF28?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/on-paulista-fluxo-padrao.pdf",
    "tabelaFonte": "Fluxo padrão",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-paulista.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-paulista.jpg",
+   "descontoMin": 0.31,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "ON Vila Olímpia",
@@ -845,7 +896,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/on-vila-olimpia-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "Vitacon Alameda Franca",
@@ -865,7 +917,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-alameda-franca-fluxo-padrao.pdf",
    "tabelaFonte": "Fluxo padrão",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "Vitacon Boa Vista",
@@ -873,19 +926,23 @@
    "bairro": "Alto da Boa Vista",
    "endereco": "Rua São Benedito, 2575",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "NR / Residencial",
    "tipologias": "studio, 1 dorm., 2 dorms.",
    "metragemMin": 24.52,
    "metragemMax": 62.92,
-   "aPartirDe": 478538,
-   "descontoMax": 0,
-   "unidades": 20,
+   "aPartirDe": 310703,
+   "descontoMax": 0.16,
+   "unidades": 22,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20S%C3%A3o%20Benedito%2C%202575%20%E2%80%93%20Alto%20da%20Boa%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1IOea1YNywxJ_mjEqdr146lQzODYvqPGE?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-boa-vista-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-boa-vista.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-boa-vista.jpg",
+   "descontoMin": 0.16,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "Vitacon Brigadeiro",
@@ -895,17 +952,21 @@
    "status": "obras",
    "categorias": "Residencial",
    "tipologias": "studio, 1 dorm., 2 dorms.",
-   "metragemMin": 44.66,
-   "metragemMax": 46.42,
-   "aPartirDe": 539662,
-   "descontoMax": 0,
-   "unidades": 3,
-   "ultimasUnidades": true,
+   "metragemMin": 42.37,
+   "metragemMax": 52.03,
+   "aPartirDe": 671603,
+   "descontoMax": 0.05,
+   "unidades": 12,
+   "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Brigadeiro%20Lu%C3%ADs%20Ant%C3%B4nio%2C%20871%20%E2%80%93%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1KJe9GRFrv4ZMvyGzkQ1I9ArHPCNHXnuZ?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-brigadeiro-tabela-especial.pdf",
    "tabelaFonte": "Tabela especial",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-brigadeiro.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-brigadeiro.jpg",
+   "descontoMin": 0.05,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "Vitacon Cardoso de Almeida",
@@ -925,7 +986,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-cardoso-de-almeida-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "Vitacon Domingos de Morais",
@@ -933,19 +995,23 @@
    "bairro": "Vila Mariana",
    "endereco": "Rua Domingos de Morais, 3093",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "R2V",
    "tipologias": "studio",
    "metragemMin": 18.06,
-   "metragemMax": 33.18,
-   "aPartirDe": 412614,
-   "descontoMax": 0,
-   "unidades": 49,
+   "metragemMax": 32.98,
+   "aPartirDe": 396699,
+   "descontoMax": 0.07,
+   "unidades": 36,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Domingos%20de%20Morais%2C%203093%20%E2%80%93%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1IdSX1O4gH9QClP8u1oCDloc8isxRb5H0?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-domingos-de-morais-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-domingos-de-morais.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-domingos-de-morais.jpg",
+   "descontoMin": 0.05,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "Vitacon Jardins",
@@ -965,7 +1031,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-jardins-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "Vitacon João Moura",
@@ -985,7 +1052,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-joao-moura-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "Vitacon João Ramalho",
@@ -1005,7 +1073,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-joao-ramalho-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "Vitacon Lorena",
@@ -1016,16 +1085,20 @@
    "categorias": "NR / Residencial",
    "tipologias": "studio, 2 dorms.",
    "metragemMin": 16.99,
-   "metragemMax": 127.36,
-   "aPartirDe": 643644,
-   "descontoMax": 0,
-   "unidades": 8,
+   "metragemMax": 130.7,
+   "aPartirDe": 539021,
+   "descontoMax": 0.29,
+   "unidades": 15,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Alameda%20Lorena%20com%20Av.%20Rebou%C3%A7as%20%E2%80%93%20Jardins%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1wJgSDfsA8XJz6xSNHi_cNwxV8qkqX83F?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-lorena-fluxo-padrao.pdf",
    "tabelaFonte": "Fluxo padrão",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-lorena.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-lorena.jpg",
+   "descontoMin": 0.25,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "Vitacon Mourato Coelho",
@@ -1033,19 +1106,23 @@
    "bairro": "Pinheiros",
    "endereco": "Rua Mourato Coelho, 148",
    "status": "obras",
-   "categorias": "NR / Residencial",
+   "categorias": "NR / R2V",
    "tipologias": "studio, 1 dorm.",
    "metragemMin": 17.37,
    "metragemMax": 95.79,
-   "aPartirDe": 506310,
-   "descontoMax": 0,
-   "unidades": 18,
+   "aPartirDe": 455679,
+   "descontoMax": 0.2,
+   "unidades": 21,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Mourato%20Coelho%2C%20148%20%E2%80%93%20Pinheiros%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/1cm2-RnN1JnPWJfIZ_OL1Ym-zY8bjCKaK?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-mourato-coelho-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-mourato-coelho.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-mourato-coelho.jpg",
+   "descontoMin": 0.1,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "Vitacon Perdizes",
@@ -1053,19 +1130,23 @@
    "bairro": "Perdizes",
    "endereco": "Rua Padre Chico, 175",
    "status": "obras",
-   "categorias": "Residencial",
+   "categorias": "R2V",
    "tipologias": "studio",
-   "metragemMin": 35.51,
-   "metragemMax": 59.65,
-   "aPartirDe": 663487,
-   "descontoMax": 0,
-   "unidades": 6,
+   "metragemMin": 50.37,
+   "metragemMax": 59.54,
+   "aPartirDe": 718293,
+   "descontoMax": 0.12,
+   "unidades": 4,
    "ultimasUnidades": false,
    "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Padre%20Chico%2C%20175%20%E2%80%93%20Perdizes%2C%20S%C3%A3o%20Paulo%20-%20SP",
    "pasta": "https://drive.google.com/drive/folders/13O1AqRUK9GCjkCUt9ZgALy8-_oJFmesz?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-perdizes-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-perdizes.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-perdizes.jpg",
+   "descontoMin": 0.12,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true
   },
   {
    "nome": "Vitacon Pinheiros",
@@ -1085,7 +1166,8 @@
    "pasta": "https://drive.google.com/drive/folders/1shzGDh66TVCmrizwS7FFwiXSkX8BT7Tl?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-pinheiros-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-pinheiros.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-pinheiros.jpg",
+   "tabelao": false
   },
   {
    "nome": "Vitacon Venâncio Aires",
@@ -1105,7 +1187,8 @@
    "pasta": "https://drive.google.com/drive/folders/1fgXAbzxRhpEuAfIpnxbVe6QwgiTETJJZ?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-venancio-aires-38-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-venancio-aires-38.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-venancio-aires-38.jpg",
+   "tabelao": false
   },
   {
    "nome": "Vitacon Vila Olímpia",
@@ -1125,7 +1208,8 @@
    "pasta": "https://drive.google.com/drive/folders/1avI9TPjdQB0jDqlCFLqkwM5nbkLOqgYr?usp=share_link",
    "tabela": "/materiais/tabelas-dezembro-2026/vitacon-vila-olimpia-fluxo-geral.pdf",
    "tabelaFonte": "Fluxo geral",
-   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-vila-olimpia.jpg"
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-vila-olimpia.jpg",
+   "tabelao": false
   },
   {
    "nome": "VN Frei Caneca",
@@ -1145,7 +1229,8 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vn-frei-caneca-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
   },
   {
    "nome": "VN Millennium Faria Lima",
@@ -1155,17 +1240,22 @@
    "status": "pronto",
    "categorias": "Residencial",
    "tipologias": "",
-   "metragemMin": 42.17,
+   "metragemMin": 34.54,
    "metragemMax": 177.82,
-   "aPartirDe": 1687904,
-   "descontoMax": 0,
-   "unidades": 12,
+   "aPartirDe": 1114606,
+   "descontoMax": 0.35,
+   "unidades": 10,
    "ultimasUnidades": false,
    "mapa": "",
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vn-millennium-faria-lima-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "descontoMin": 0.22,
+   "precoPromocional": false,
+   "decorado": false,
+   "tabelao": true,
+   "aVista": 1080066
   },
   {
    "nome": "VN Ueno",
@@ -1185,7 +1275,95 @@
    "pasta": "",
    "tabela": "/materiais/tabelas-dezembro-2026/vn-ueno-tabela-de-dezembro.pdf",
    "tabelaFonte": "Tabela de dezembro",
-   "foto": ""
+   "foto": "",
+   "tabelao": false
+  },
+  {
+   "nome": "ON Pixel Life Vila Mariana",
+   "catalogo": "ON PIXEL LIFE VILA MARIANA",
+   "bairro": "Vila Mariana",
+   "endereco": "Rua Madre Cabrini, 303",
+   "status": "pronto",
+   "categorias": "NR / Residencial",
+   "tipologias": "studio, 1 dorm., 2 dorms., 3 dorms., duplex / loft",
+   "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Madre%20Cabrini%2C%20303%20%E2%80%93%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP",
+   "pasta": "https://drive.google.com/drive/folders/1GqVB3hY1Sp42aFs07eZ8-eZYmHF1SHMy?usp=share_link",
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/on-pixel-life-vila-mariana.jpg",
+   "tabela": "",
+   "metragemMin": 20.54,
+   "metragemMax": 65.12,
+   "aPartirDe": 334125,
+   "descontoMax": 0.31,
+   "descontoMin": 0.31,
+   "precoPromocional": false,
+   "decorado": false,
+   "unidades": 9,
+   "tabelao": true,
+   "ultimasUnidades": false
+  },
+  {
+   "nome": "Vitacon Maestro Cardim",
+   "catalogo": "VITACON MAESTRO CARDIM",
+   "bairro": "Paraíso",
+   "endereco": "Rua Maestro Cardim, 1023",
+   "status": "obras",
+   "categorias": "NR / Residencial / R2V",
+   "tipologias": "studio, 1 dorm.",
+   "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20Maestro%20Cardim%2C%201023%20%E2%80%93%20Para%C3%ADso%2C%20S%C3%A3o%20Paulo%20-%20SP",
+   "pasta": "https://drive.google.com/drive/folders/11HnW2GWPYhoAuUGSykcrmSUgDIs8tmI_?usp=share_link",
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-maestro-cardim.jpg",
+   "tabela": "",
+   "metragemMin": 23.4,
+   "metragemMax": 75.97,
+   "aPartirDe": 493179,
+   "descontoMax": 0.2,
+   "descontoMin": 0.2,
+   "precoPromocional": false,
+   "decorado": false,
+   "unidades": 33,
+   "tabelao": true,
+   "ultimasUnidades": false
+  },
+  {
+   "nome": "Vitacon Bela Vista",
+   "catalogo": "VITACON BELA VISTA",
+   "bairro": "Bela Vista",
+   "endereco": "Rua São Miguel, 117",
+   "status": "obras",
+   "categorias": "NR / Residencial",
+   "tipologias": "studio, 1 dorm., 2 dorms., 3 dorms.",
+   "mapa": "https://www.google.com/maps/search/?api=1&query=Rua%20S%C3%A3o%20Miguel%2C%20117%20%E2%80%93%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP",
+   "pasta": "https://drive.google.com/drive/folders/1B1TAx0lNQV6vRc0kRYWlSmDcDfwGsSSw?usp=sharing",
+   "foto": "https://elkvnyjzybigivshivox.supabase.co/storage/v1/object/public/vitrine/fachadas/vitacon-bela-vista.jpg",
+   "tabela": "",
+   "metragemMin": 21.71,
+   "metragemMax": 68.8,
+   "aPartirDe": 511692,
+   "descontoMax": 0.07,
+   "descontoMin": 0.07,
+   "precoPromocional": false,
+   "decorado": false,
+   "unidades": 12,
+   "tabelao": true,
+   "ultimasUnidades": false
+  }
+ ],
+ "campanha": "Tabelão de Dezembro",
+ "campanhaArtigo": "no",
+ "fontes": [
+  "Tabelão Geral de Estoque dez/26 (tabela 03/12/2026)",
+  "Tabelão VN Millennium dezembro/2026"
+ ],
+ "tabelas": [
+  {
+   "titulo": "Tabelão de Estoque",
+   "sub": "PDF · 262 unidades · tabela 03/12",
+   "arquivo": "/materiais/tabelao-estoque-dezembro-2026.pdf"
+  },
+  {
+   "titulo": "Tabelão VN Millennium",
+   "sub": "PDF · 10 unidades disponíveis",
+   "arquivo": "/materiais/tabelao-vn-millennium-dezembro-2026.pdf"
   }
  ]
 }

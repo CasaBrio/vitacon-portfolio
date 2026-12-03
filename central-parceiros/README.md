@@ -76,3 +76,15 @@ python3 scripts/import-dezembro.py <pasta com os PDFs do CVCRM>
 - Todas as tabelas de dezembro com unidades ficam para download em `/materiais/tabelas-dezembro-2026/` (campo `tabelasMes`).
 - Catálogo de lojas do mês: campo `lojas` em `oportunidades.json`.
 - Quando sair a tabela de descontos, preencher de novo os campos de campanha (`campanha`, `materiais`, `tabelas`, descontos por item).
+
+## Tabelão do mês por cima das tabelas normais (dezembro/2026)
+
+```sh
+python3 scripts/import-dezembro.py <pasta com os PDFs do CVCRM>                  # base: valores cheios
+python3 scripts/import-tabelao-dezembro.py <Tabelão Geral.pdf> <Tabela VN Millennium.pdf>  # desconto por cima
+```
+
+- Empreendimentos do Tabelão ganham "a partir de" com desconto, faixa de desconto e selo; os demais ficam com o valor cheio.
+- Com `campanha` preenchido, a vitrine abre ordenada por maior desconto e os destaques mostram os 3 maiores descontos.
+- `campanhaArtigo` ("no"/"na") ajusta os textos ("no Tabelão de Dezembro", "na Black November").
+- Sem `materiais`, o bloco da campanha mostra só os tabelões para baixar (campo `tabelas`), e a abertura ganha o botão "Baixar <campanha>".
