@@ -174,7 +174,32 @@ select{font-family:var(--f-body);font-size:13px;padding:8px 10px;border-radius:1
 .mgr ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .mgr ul li::before{content:"→ ";color:var(--accent)}
 #gerente.dupla{display:grid;gap:16px}
-@media (max-width:620px){.mgr{grid-template-columns:1fr}.mgr img{max-width:260px}}
+.mgr{align-items:start}
+.mgr-media{position:relative;border-radius:12px;overflow:hidden;background:#111}
+.mgr-media img{width:100%;height:auto;aspect-ratio:360/414;object-fit:cover;display:block;border-radius:12px}
+.vid-dlg{border:0;padding:0;background:transparent;width:min(960px,94vw);max-width:none;overflow:visible}
+.vid-dlg::backdrop{background:rgba(10,12,28,.82)}
+.vid-dlg video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.vid-dlg .vid-close{position:absolute;top:-46px;right:0;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:9px 14px;background:#fff;color:#111;cursor:pointer}
+.vid-dlg .vid-cap{color:#fff;font-size:14px;margin:10px 2px 0;opacity:.85}
+.mgr-play{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:14px;padding:11px 14px;border:0;border-radius:999px;background:rgba(17,19,40,.82);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
+.mgr-play span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);font-size:11px;padding-left:2px}
+.mgr-play:hover{background:rgba(17,19,40,.95)}
+.mgr-lead{font-size:18px;font-weight:700;color:var(--fg)!important}
+.mgr-list b{display:block;margin-bottom:6px;font-size:14.5px}
+.mgr-close{font-weight:700;color:var(--fg)!important}
+.contact .mgr-video-link{font:inherit;font-family:var(--f-body);letter-spacing:0;font-weight:700;font-size:14.5px;border:0;background:none;color:var(--accent);cursor:pointer;padding:6px 2px}
+.contact .mgr-video-link:hover{background:none;text-decoration:underline}
+.mgr-mail{font-size:13.5px}
+.mgr-also{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.mgr-pp{display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;max-width:560px}
+.mgr-pp:hover{border-color:var(--accent)}
+.mgr-pp b{color:var(--accent)}
+.mgr-pp span{color:var(--muted);font-size:13px}
+.mgr-social{display:flex;flex-wrap:wrap;gap:8px}
+.mgr-social a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.mgr-social a:hover{border-color:var(--accent)}
+@media (max-width:620px){.mgr{grid-template-columns:1fr}.mgr-media{max-width:300px}}
 .empty{grid-column:1/-1;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 
 /* Footer */
@@ -603,21 +628,39 @@ html{scroll-behavior:smooth}
 
   <section aria-labelledby="h-mgr" id="gerente">
     <div class="mgr">
-      <img src="/vitrine/luigi.jpg" alt="Luigi Sperandeo, Gerente de Vendas e Parcerias da Vitacon">
+      <div class="mgr-media" id="mgr-media">
+        <img src="/vitrine/luigi.jpg?v=2" alt="Luigi, Gerente de Vendas e Parcerias da Vitacon" width="720" height="828">
+        <button type="button" class="mgr-play" data-play-video aria-label="Assistir ao recado de boas-vindas do Luigi (27 segundos)"><span aria-hidden="true">▶</span> Recado de boas-vindas · 27s</button>
+      </div>
       <div class="mgr-copy">
         <div class="eyebrow">Seu gerente de parcerias</div>
-        <h2 id="h-mgr">Luigi Sperandeo</h2>
-        <div class="role">Gerente de Vendas e Parcerias · Vitacon</div>
-        <p>Você não vende sozinho. Estou ao seu lado do primeiro contato ao fechamento:</p>
+        <h2 id="h-mgr">Luigi</h2>
+        <div class="role">Gerente de Vendas e Parcerias | Vitacon</div>
+        <p class="mgr-lead">Seu parceiro para transformar oportunidades em negócios.</p>
+        <p>Acredito que grandes resultados são construídos com relacionamento, confiança e uma parceria presente em todas as etapas.</p>
+        <p>Meu compromisso é oferecer suporte comercial para que você tenha mais segurança, agilidade e oportunidades de fechar bons negócios com a Vitacon.</p>
+        <div class="mgr-list"><b>Conte comigo para:</b>
         <ul>
-          <li>Acompanho a visita do seu cliente ao decorado ou à obra</li>
-          <li>Negocio condições, descontos e bonificações com a Vitacon</li>
-          <li>Monto a proposta e acompanho cada etapa até a assinatura</li>
-        </ul>
+          <li>Acompanhar visitas e apresentações dos empreendimentos.</li>
+          <li>Apoiar negociações e buscar as melhores condições comerciais disponíveis.</li>
+          <li>Estruturar propostas e acompanhar o processo até a assinatura.</li>
+        </ul></div>
+        <p class="mgr-close">Vamos construir bons negócios juntos?</p>
         <div class="contact">
-          <a class="btn btn-primary" data-luigi href="https://wa.me/5511998885850?text=Ol%C3%A1%20Luigi%2C%20sou%20corretor%20e%20quero%20falar%20sobre%20a%20parceria%20Vitacon." target="_blank" rel="noopener">WhatsApp (11) 99888-5850</a>
+          <a class="btn btn-primary" data-luigi href="https://wa.me/5511998885850?text=Ol%C3%A1%20Luigi%2C%20sou%20corretor%20e%20quero%20falar%20sobre%20a%20parceria%20Vitacon." target="_blank" rel="noopener">Fale diretamente comigo</a>
+          <button type="button" class="mgr-video-link" data-play-video>▶ Assista ao meu recado de boas-vindas</button>
+        </div>
+        <div class="contact mgr-mail">
           <span id="mail">luigi@vitacon.com.br</span>
           <button type="button" id="copy-mail">Copiar e-mail</button>
+        </div>
+        <div class="mgr-also">
+          <div class="eyebrow">Conheça também</div>
+          <a class="mgr-pp" href="https://plantapaulista.com.br" target="_blank" rel="noopener"><b>Planta Paulista ↗</b><span>Mercado imobiliário de São Paulo com olhar de investidor: juros, aluguéis, bairros e regras explicados, mais kits de conteúdo prontos para corretores.</span></a>
+          <div class="mgr-social">
+            <a href="https://www.instagram.com/luigi.engenharia/" target="_blank" rel="noopener">Instagram @luigi.engenharia ↗</a>
+            <a href="https://www.instagram.com/plantapaulista/" target="_blank" rel="noopener">Instagram @plantapaulista ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -793,6 +836,26 @@ html{scroll-behavior:smooth}
 <script src="/materiais-publicos.js"></script>
 <script src="/catalogo-projetos.js"></script>
 <script src="/fotos-vitacon.js"></script>
+<dialog class="vid-dlg" id="vid-dlg" aria-label="Recado de boas-vindas do Luigi">
+  <button type="button" class="vid-close" id="vid-close">Fechar ✕</button>
+  <video controls playsinline preload="none" poster="/vitrine/luigi-apresentacao.jpg"><source src="/vitrine/luigi-apresentacao.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="/vitrine/luigi-apresentacao.mp4">Abrir o vídeo</a></video>
+  <p class="vid-cap">Recado de boas-vindas do Luigi aos parceiros · 27s</p>
+</dialog>
+<script>
+/* Vídeo de apresentação do Luigi: abre numa janela por cima da página. */
+(() => {
+  const dlg = document.getElementById('vid-dlg'), v = dlg && dlg.querySelector('video');
+  if (!dlg) return;
+  const fechar = () => { try { v.pause(); } catch (e) {} if (dlg.open) dlg.close(); };
+  document.querySelectorAll('[data-play-video]').forEach(b => b.addEventListener('click', () => {
+    try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+    try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }));
+  document.getElementById('vid-close').addEventListener('click', fechar);
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) fechar(); });
+  dlg.addEventListener('close', () => { try { v.pause(); } catch (e) {} });
+})();
+</script>
 <script src="/vitrine/vitrine.js"></script>
 <script src="/vitrine/noticias.js"></script>
 <script src="/app/pwa.js"></script>
