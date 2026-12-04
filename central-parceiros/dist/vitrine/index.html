@@ -184,6 +184,7 @@ select{font-family:var(--f-body);font-size:13px;padding:8px 10px;border-radius:1
 .vid-dlg .vid-cap{color:#fff;font-size:14px;margin:10px 2px 0;opacity:.85}
 .mgr-play{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:14px;padding:11px 14px;border:0;border-radius:999px;background:rgba(17,19,40,.82);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
 .mgr-play span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);font-size:11px;padding-left:2px}
+.mgr-play-txt{font-style:normal}
 .mgr-play:hover{background:rgba(17,19,40,.95)}
 .mgr-lead{font-size:18px;font-weight:700;color:var(--fg)!important}
 .mgr-list b{display:block;margin-bottom:6px;font-size:14.5px}
@@ -199,7 +200,35 @@ select{font-family:var(--f-body);font-size:13px;padding:8px 10px;border-radius:1
 .mgr-social{display:flex;flex-wrap:wrap;gap:8px}
 .mgr-social a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
 .mgr-social a:hover{border-color:var(--accent)}
-@media (max-width:620px){.mgr{grid-template-columns:1fr}.mgr-media{max-width:300px}}
+.mgr-more{display:flex;flex-direction:column;gap:12px}
+.mgr-toggle{display:none}
+@media (max-width:620px){.mgr{grid-template-columns:1fr}.mgr-media{max-width:300px}
+  .mgr.mgr-l{grid-template-columns:88px 1fr;column-gap:14px;row-gap:12px;align-items:center;padding:18px}
+  .mgr-l .mgr-copy{display:contents}
+  .mgr-l .mgr-copy>*{grid-column:1/-1}
+  .mgr-l .mgr-media{grid-column:1;grid-row:1/span 3;width:88px;height:88px;max-width:none;border-radius:50%;overflow:visible;background:none;align-self:center}
+  .mgr-l .mgr-media img{width:88px;height:88px;aspect-ratio:1;border-radius:50%;object-position:center 18%}
+  .mgr-l .mgr-copy>.eyebrow{grid-column:2;grid-row:1;align-self:end;font-size:10.5px}
+  .mgr-l .mgr-copy>h2{grid-column:2;grid-row:2;font-size:26px;line-height:1}
+  .mgr-l .mgr-copy>.role{grid-column:2;grid-row:3;align-self:start;font-size:13.5px}
+  .mgr-l .mgr-play{left:auto;right:-4px;bottom:-4px;width:34px;height:34px;padding:0;border:3px solid #fff;background:var(--accent)}
+  .mgr-l .mgr-play span{background:none;width:auto;height:auto}
+  .mgr-l .mgr-play-txt{display:none}
+  .mgr-l .mgr-lead{font-size:16px;margin:2px 0 0}
+  .mgr-l .mgr-more{display:none}
+  .mgr-l.open .mgr-more{display:flex}
+  .mgr-l .contact{flex-wrap:wrap}
+  .mgr-l .contact .btn{flex:1 1 100%;justify-content:center}
+  .mgr-l .mgr-toggle{display:block;font:inherit;font-weight:700;font-size:14px;color:var(--fg);background:none;border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer}
+  .mgr-l.open .mgr-toggle{order:0}
+  #mgr-exec{grid-template-columns:88px 1fr;column-gap:14px;row-gap:12px;align-items:center;padding:18px}
+  #mgr-exec .mgr-copy{display:contents}
+  #mgr-exec .mgr-copy>*{grid-column:1/-1}
+  #mgr-exec>img{grid-column:1;grid-row:1/span 3;width:88px;height:88px;max-width:none;aspect-ratio:1;border-radius:50%;object-position:center 20%}
+  #mgr-exec .mgr-copy>.eyebrow{grid-column:2;grid-row:1;align-self:end;font-size:10.5px}
+  #mgr-exec .mgr-copy>h2{grid-column:2;grid-row:2;font-size:26px;line-height:1}
+  #mgr-exec .mgr-copy>.role{grid-column:2;grid-row:3;align-self:start;font-size:13.5px}
+}
 .empty{grid-column:1/-1;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 
 /* Footer */
@@ -588,16 +617,17 @@ html{scroll-behavior:smooth}
   </section>
 
   <section aria-labelledby="h-mgr" id="gerente">
-    <div class="mgr">
+    <div class="mgr mgr-l" id="mgr-luigi">
       <div class="mgr-media" id="mgr-media">
         <img src="/vitrine/luigi.jpg?v=2" alt="Luigi, Gerente de Vendas e Parcerias da Vitacon" width="720" height="828">
-        <button type="button" class="mgr-play" data-play-video aria-label="Assistir ao recado de boas-vindas do Luigi (27 segundos)"><span aria-hidden="true">▶</span> Recado de boas-vindas · 27s</button>
+        <button type="button" class="mgr-play" data-play-video aria-label="Assistir ao recado de boas-vindas do Luigi (27 segundos)"><span aria-hidden="true">▶</span><i class="mgr-play-txt"> Recado de boas-vindas · 27s</i></button>
       </div>
       <div class="mgr-copy">
         <div class="eyebrow">Seu gerente de parcerias</div>
         <h2 id="h-mgr">Luigi</h2>
         <div class="role">Gerente de Vendas e Parcerias | Vitacon</div>
         <p class="mgr-lead">Seu parceiro para transformar oportunidades em negócios.</p>
+        <div class="mgr-more" id="mgr-more1">
         <p>Acredito que grandes resultados são construídos com relacionamento, confiança e uma parceria presente em todas as etapas.</p>
         <p>Meu compromisso é oferecer suporte comercial para que você tenha mais segurança, agilidade e oportunidades de fechar bons negócios com a Vitacon.</p>
         <div class="mgr-list"><b>Conte comigo para:</b>
@@ -607,10 +637,13 @@ html{scroll-behavior:smooth}
           <li>Estruturar propostas e acompanhar o processo até a assinatura.</li>
         </ul></div>
         <p class="mgr-close">Vamos construir bons negócios juntos?</p>
+        </div>
         <div class="contact">
           <a class="btn btn-primary" data-luigi href="https://wa.me/5511998885850?text=Ol%C3%A1%20Luigi%2C%20sou%20corretor%20e%20quero%20falar%20sobre%20a%20parceria%20Vitacon." target="_blank" rel="noopener">Fale diretamente comigo</a>
           <button type="button" class="mgr-video-link" data-play-video>▶ Assista ao meu recado de boas-vindas</button>
         </div>
+        <button type="button" class="mgr-toggle" id="mgr-toggle" aria-expanded="false" aria-controls="mgr-more1 mgr-more2">Saiba mais sobre como trabalho ↓</button>
+        <div class="mgr-more" id="mgr-more2">
         <div class="contact mgr-mail">
           <span id="mail">luigi@vitacon.com.br</span>
           <button type="button" id="copy-mail">Copiar e-mail</button>
@@ -622,6 +655,7 @@ html{scroll-behavior:smooth}
             <a href="https://www.instagram.com/luigi.engenharia/" target="_blank" rel="noopener">Instagram @luigi.engenharia ↗</a>
             <a href="https://www.instagram.com/plantapaulista/" target="_blank" rel="noopener">Instagram @plantapaulista ↗</a>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -837,6 +871,18 @@ html{scroll-behavior:smooth}
 <script src="/materiais-publicos.js"></script>
 <script src="/catalogo-projetos.js"></script>
 <script src="/fotos-vitacon.js"></script>
+<script>
+/* Celular: "Saiba mais" abre o texto completo do cartão do Luigi. */
+(() => {
+  const c = document.getElementById('mgr-luigi'), t = document.getElementById('mgr-toggle');
+  if (!c || !t) return;
+  t.addEventListener('click', () => {
+    const open = c.classList.toggle('open');
+    t.setAttribute('aria-expanded', open);
+    t.textContent = open ? 'Mostrar menos ↑' : 'Saiba mais sobre como trabalho ↓';
+  });
+})();
+</script>
 <dialog class="vid-dlg" id="vid-dlg" aria-label="Recado de boas-vindas do Luigi">
   <button type="button" class="vid-close" id="vid-close">Fechar ✕</button>
   <video controls playsinline preload="none" poster="/vitrine/luigi-apresentacao.jpg"><source src="/vitrine/luigi-apresentacao.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="/vitrine/luigi-apresentacao.mp4">Abrir o vídeo</a></video>
